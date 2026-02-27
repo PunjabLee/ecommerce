@@ -1,0 +1,90 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: order-service
+  
+  # === Database Configuration Options ===
+  
+  # --- H2 Database (Default for development/testing) ---
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 
+  
+  # --- MySQL Configuration (Production/Development) ---
+  # datasource:
+  #   url: jdbc:mysql://localhost:3306/order_db?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+  #   username: root
+  #   password: your_password_here
+  #   driver-class-name: com.mysql.cj.jdbc.Driver
+  #   hikari:
+  #     maximum-pool-size: 20
+  #     minimum-idle: 5
+  #     connection-timeout: 30000
+  
+  # --- PostgreSQL Configuration (Production/Development) ---
+  # datasource:
+  #   url: jdbc:postgresql://localhost:5432/order_db
+  #   username: postgres
+  #   password: your_password_here
+  #   driver-class-name: org.postgresql.Driver
+  #   hikari:
+  #     maximum-pool-size: 20
+  #     minimum-idle: 5
+  #     connection-timeout: 30000
+  
+  # Redis Configuration (for distributed locks)
+  redis:
+    host: localhost
+    port: 6379
+    timeout: 2000ms
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+  
+  # Kafka Configuration (for event-driven architecture)
+  kafka:
+    producer:
+      bootstrap-servers: localhost:9092
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+    consumer:
+      bootstrap-servers: localhost:9092
+      group-id: order-service-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+# MyBatis Configuration
+mybatis:
+  mapper-locations: classpath:mapper/*-h2.xml
+  type-aliases-package: com.ecommerce.order.infrastructure.persistence.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# Scheduler Configuration
+scheduler:
+  enabled: true
+  timeout-check-rate: 60000  # Check every minute
+
+# Logging Configuration
+logging:
+  level:
+    com.ecommerce.order: DEBUG
+    com.ecommerce.order.infrastructure.persistence.mapper: DEBUG
+    org.springframework.statemachine: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"

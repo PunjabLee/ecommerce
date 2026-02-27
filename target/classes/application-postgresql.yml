@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/order_db
+    username: postgres
+    password: your_password_here
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+
+# Disable H2 console in production
+spring.h2.console.enabled: false
+
+# MyBatis Configuration for PostgreSQL
+mybatis:
+  mapper-locations: classpath:mapper/*-postgresql.xml
+  type-aliases-package: com.ecommerce.order.infrastructure.persistence.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
